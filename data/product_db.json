@@ -1,0 +1,60 @@
+{
+  "barcodes": {
+    "0012345678905": {
+      "name": "USB-C Cable 2m",
+      "sku": "USBC-2M-001",
+      "description": "2 meter USB-C to USB-A braided cable",
+      "weight_g": 45,
+      "location": "Aisle A, Shelf 3"
+    },
+    "0098765432109": {
+      "name": "Wireless Mouse",
+      "sku": "WM-BLK-001",
+      "description": "2.4GHz wireless optical mouse, black",
+      "weight_g": 120,
+      "location": "Aisle B, Shelf 1"
+    },
+    "0011223344556": {
+      "name": "HDMI Adapter",
+      "sku": "HDMI-AD-001",
+      "description": "USB-C to HDMI 4K adapter",
+      "weight_g": 30,
+      "location": "Aisle A, Shelf 5"
+    },
+    "0055667788990": {
+      "name": "Laptop Stand",
+      "sku": "LS-ALU-001",
+      "description": "Adjustable aluminum laptop stand",
+      "weight_g": 680,
+      "location": "Aisle C, Shelf 2"
+    },
+    "0044556677889": {
+      "name": "Mechanical Keyboard",
+      "sku": "KB-MEC-001",
+      "description": "Tenkeyless mechanical keyboard, blue switches",
+      "weight_g": 850,
+      "location": "Aisle B, Shelf 4"
+    },
+    "0033445566778": {
+      "name": "USB Hub 7-Port",
+      "sku": "UHUB-7P-001",
+      "description": "Powered USB 3.0 hub, 7 ports",
+      "weight_g": 200,
+      "location": "Aisle A, Shelf 2"
+    },
+    "0022334455667": {
+      "name": "Ethernet Cable Cat6",
+      "sku": "ETH-C6-001",
+      "description": "Cat6 shielded ethernet cable, 3m",
+      "weight_g": 95,
+      "location": "Aisle D, Shelf 1"
+    },
+    "0011998877665": {
+      "name": "Power Strip 6-Outlet",
+      "sku": "PS-6O-001",
+      "description": "6-outlet surge protected power strip",
+      "weight_g": 520,
+      "location": "Aisle D, Shelf 3"
+    }
+  }
+}

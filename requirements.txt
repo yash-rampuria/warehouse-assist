@@ -1,0 +1,9 @@
+# opencv is installed via conda-forge, not pip:
+#   conda install -c conda-forge opencv
+zxing-cpp>=2.2.0
+pyzbar>=0.1.9
+numpy>=1.24.0
+requests>=2.31.0
+# qreader: WeChatQRCode DNN engine — robust QR detection under blur/rotation/distance
+# pip install qreader
+qreader>=3.1.0

@@ -1,0 +1,20 @@
+{
+  "delivery_id": "DEL-2024-001",
+  "created_at": "2024-01-15",
+  "boxes": [
+    {
+      "box_id": "BOX-001",
+      "label": "Box 1",
+      "items": [
+        {
+          "name": "Crispy Creamy Chocolate Bar",
+          "quantity": 1,
+          "sku": "",
+          "location": ""
+        },
+        { "name": "NUT BARS with Cocoa Drizzle Sea Salt","quantity": 1, "sku": "",            "location": "" }
+
+      ]
+    }
+  ]
+}

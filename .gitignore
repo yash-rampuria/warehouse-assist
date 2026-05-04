@@ -1,0 +1,19 @@
+.venv/
+__pycache__/
+*.pyc
+
+# generated outputs
+*_annotated.jpg
+*_scan.json
+video_outputs/
+
+# images and videos
+*.jpeg
+*.jpg
+*.png
+*.mp4
+*.avi
+*.mov
+
+# secrets / local overrides
+.env

@@ -1,0 +1,23 @@
+{
+  "delivery_id": "DEL-2024-001",
+  "created_at": "2024-01-15",
+  "boxes": [
+    {
+      "box_id": "BOX-003",
+      "label": "Box 3 - Cables",
+      "items": [
+        { "name": "Ethernet Cable Cat6", "quantity": 3, "sku": "ETH-C6-001", "location": "Aisle D, Shelf 1" },
+        { "name": "Power Strip 6-Outlet","quantity": 1, "sku": "PS-6O-001",  "location": "Aisle D, Shelf 3" }
+      ]
+    },
+    {
+      "box_id": "BOX-004",
+      "label": "Box 4",
+      "items": [
+        { "name": "Ethernet Cable Cat6",                 "quantity": 3, "sku": "ETH-C6-001", "location": "Aisle D, Shelf 1" },
+        { "name": "Power Strip 6-Outlet",                "quantity": 1, "sku": "PS-6O-001",  "location": "Aisle D, Shelf 3" },
+        { "name": "NUT BARS with Cocoa Drizzle Sea Salt","quantity": 1, "sku": "",            "location": "" }
+      ]
+    }
+  ]
+}
