@@ -1,0 +1,8 @@
+CollapsedEntities:
+  type: stringset
+  value:
+    size: 2
+    values:
+      - Internet Module.internetModule
+      - Untitled JavaScript.js
+  options: 4
