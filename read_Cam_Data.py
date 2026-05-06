@@ -50,3 +50,56 @@ async def main():
 
 if __name__ == "__main__":
     asyncio.run(main())
+
+
+
+
+
+"""
+//@input Asset.InternetModule internetModule
+const cameraModule = require("LensStudio:CameraModule");
+
+const WEBSOCKET_URL = "ws://10.106.80.10:8765"; 
+let ws = null;
+let cameraTexture = null;
+let isStreaming = false;
+
+try {
+    // 1. Open the network connection immediately
+    ws = script.internetModule.createWebSocket(WEBSOCKET_URL);
+    
+    ws.onopen = function() { print("WebSocket Connected!"); };
+    ws.onerror = function(error) { print("WebSocket Error: " + error); };
+
+    // 2. Request the camera (This triggers the permission prompt)
+    let cameraRequest = CameraModule.createCameraRequest();
+    cameraRequest.cameraId = CameraModule.CameraId.Default_Color;
+    cameraRequest.imageSmallerDimension = 512; 
+    cameraTexture = cameraModule.requestCamera(cameraRequest);
+
+} catch (error) {
+    print("Initial Setup Error: " + error);
+}
+
+// 3. The Safe Loop: Wait for you to click "Agree"
+script.createEvent("UpdateEvent").bind(function() {
+    // If we haven't started streaming, and the camera is FINALLY active...
+    if (!isStreaming && cameraTexture && cameraTexture.control) {
+        try {
+            // Attach the frame interceptor
+            cameraTexture.control.onNewFrame.add(() => {
+                if (ws && ws.readyState === 1) {
+                    Base64.encodeJpeg(cameraTexture, 0.5, function(base64String) {
+                        ws.send(base64String);
+                    });
+                }
+            });
+            isStreaming = true; // Lock it so we don't attach multiple times
+            print("Permission granted: Camera is active and streaming!");
+        } catch (error) {
+            print("Error binding frame: " + error);
+        }
+    }
+});
+
+"""
