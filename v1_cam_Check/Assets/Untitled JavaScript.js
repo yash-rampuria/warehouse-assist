@@ -1,40 +1,69 @@
 //@input Asset.InternetModule internetModule
-const cameraModule = require("LensStudio:CameraModule");
+//@input Asset.Texture cameraTexture
 
-// REPLACE THIS with your computer's local Wi-Fi IP address
+const WEBSOCKET_URL = "ws://10.106.80.142:8765";
 
-const WEBSOCKET_URL = "ws://10.106.80.10:8765";
+let ws = null;
+let isWsOpen = false;
+let frameCount = 0;
+let isEncoding = false; // Lock to prevent memory overflow
 
 try {
-    // 1. Configure the Camera Request
-    let cameraRequest = CameraModule.createCameraRequest();
-    cameraRequest.cameraId = CameraModule.CameraId.Default_Color;
-    cameraRequest.imageSmallerDimension = 512; 
-
-    let cameraTexture = cameraModule.requestCamera(cameraRequest);
-
-    // 2. Connect the WebSocket using Lens Studio's InternetModule
-    let ws = script.internetModule.createWebSocket(WEBSOCKET_URL);
-
-    ws.onopen = function() {
-        print("Successfully connected to Python WebSocket Server!");
+    ws = script.internetModule.createWebSocket(WEBSOCKET_URL);
+    ws.onopen  = function()  { 
+        print("WebSocket connected! Ready to send data."); 
+        isWsOpen = true; 
     };
-
-    ws.onerror = function(error) {
-        print("WebSocket Error. Check your IP, port, and network connection.");
+    ws.onerror = function(e) { print("WebSocket error: " + e); };
+    ws.onclose = function()  { 
+        print("WebSocket closed."); 
+        isWsOpen = false; 
     };
+} catch (error) {
+    print("Initial setup error: " + error);
+}
 
-    // 3. Intercept every new frame, compress it, and send it
-    cameraTexture.control.onNewFrame.add(() => {
-        // 1 corresponds to the WebSocket OPEN state
-        if (ws.readyState === 1) {
-            Base64.encodeJpeg(cameraTexture, 0.5, function(base64String) {
-                ws.send(base64String);
-            });
+if (script.cameraTexture) {
+    print("Texture linked. Starting Update loop...");
+    
+    script.createEvent("UpdateEvent").bind(function () {
+        // Only run if socket is open and we aren't currently busy encoding
+        if (!isWsOpen || isEncoding) return; 
+
+        frameCount++;
+        
+        if (frameCount % 30 === 0) {
+            print("Grabbing frame " + frameCount + " for encoding...");
+        }
+
+        isEncoding = true; 
+        
+        try {
+            // Using the native Lens Studio Base64 API
+            // Arguments: texture, onSuccessCallback, onFailureCallback, compressionQuality (1=Low), encodingType (1=JPG)
+            Base64.encodeTextureAsync(
+                script.cameraTexture,
+                function (b64) {
+                    if (frameCount % 30 === 0) {
+                        print("Encoding successful! Sending frame...");
+                    }
+                    if (ws && isWsOpen) {
+                        ws.send(b64);
+                    }
+                    isEncoding = false; // Unlock for next frame
+                },
+                function (errorMsg) {
+                    print("Error encoding frame: " + errorMsg);
+                    isEncoding = false; // Unlock on error
+                },
+                1, // CompressionQuality.LowQuality
+                1  // EncodingType.Jpg
+            );
+        } catch (e) {
+            print("Catch block error: " + e);
+            isEncoding = false;
         }
     });
-
-} catch (error) {
-    // This catches the error in the desktop simulator so it doesn't break your project
-    print("Notice: Raw camera feed is not supported in the desktop simulator. Please 'Push to Device' to run this code on your Spectacles.");
+} else {
+    print("ERROR: Please assign the Device Camera Texture in the Inspector.");
 }

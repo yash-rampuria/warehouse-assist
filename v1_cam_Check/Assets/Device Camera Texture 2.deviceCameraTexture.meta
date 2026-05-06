@@ -1,8 +1,8 @@
-- !<AssetImportMetadata/b76f70a3-e262-4bc8-a798-ac491b2acb67>
+- !<AssetImportMetadata/2fdeb321-4db5-4a40-83b8-01864937017d>
   ImportedAssetIds:
-    Texture: !<reference> 82863fd6-ed9b-475d-98a2-afc2e0adc26d
-  ImporterName: FileTextureImporter
-  PrimaryAsset: !<reference> 82863fd6-ed9b-475d-98a2-afc2e0adc26d
+    Texture: !<reference> 7ce75cd7-232a-49f2-b164-910c0fa497e5
+  ImporterName: DeviceCameraTextureImporter
+  PrimaryAsset: !<reference> 7ce75cd7-232a-49f2-b164-910c0fa497e5
   PackageType: NotAPackage
   LegacyPackagePolicy: ~
   ExtraData:

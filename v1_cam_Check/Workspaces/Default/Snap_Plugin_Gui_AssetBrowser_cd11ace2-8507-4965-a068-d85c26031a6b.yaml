@@ -1,8 +1,9 @@
 CollapsedEntities:
   type: stringset
   value:
-    size: 2
+    size: 3
     values:
+      - Device Camera Texture 2.deviceCameraTexture
       - Internet Module.internetModule
       - Untitled JavaScript.js
   options: 4

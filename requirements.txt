@@ -7,3 +7,4 @@ requests>=2.31.0
 # qreader: WeChatQRCode DNN engine — robust QR detection under blur/rotation/distance
 # pip install qreader
 qreader>=3.1.0
+flask>=3.0.0
